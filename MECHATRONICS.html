@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EIFSARL | Mechatronics Engineering Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo i {
+            color: #3498db;
+            font-size: 2rem;
+        }
+        .logo img{
+            width: 50px;
+            border-radius: 100%;
+        }
+        .company-name {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: #3498db;
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            z-index: 1001;
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+            margin-right: 20px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .lang-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        /* Slideshow Section - Left slide only */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 100%;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: left 1.5s ease, opacity 1.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            left: 0;
+            opacity: 1;
+        }
+
+        /* Remove right slide by setting inactive slides to go left */
+        .slide.prev {
+            left: -100%;
+            opacity: 0;
+        }
+
+        .slide img {
+            border-radius: 5px;
+            width: 90%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .slide-content {
+            position: absolute;
+            color: white;
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 2;
+        }
+
+        .slide-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .slide-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .slideshow-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 2;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #3498db;
+            transform: scale(1.2);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        h1, h2, h3 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .product-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(44, 62, 80, 0.9);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .product-card:hover .product-info {
+            transform: translateY(0);
+        }
+
+        .product-card:hover .product-img {
+            filter: blur(4px) brightness(0.7);
+            transform: scale(1.05);
+        }
+
+        .product-info h3 {
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Order Button */
+        .order-btn {
+            display: block;
+            margin: 2rem auto 0;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+            background: linear-gradient(to right, #c0392b, #e74c3c);
+        }
+
+        /* Order Form Modal */
+        .order-form-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .order-form-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .order-form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .order-form-modal.active .order-form-container {
+            transform: scale(1);
+        }
+
+        .order-form-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #2c3e50;
+            z-index: 2001;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .order-form-close-btn:hover {
+            background: rgba(44, 62, 80, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* Order Form Success Message */
+        .order-success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 2rem;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .order-success-message.active {
+            display: flex;
+        }
+
+        /* Accomplishments Section */
+        .accomplishments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .accomplishment-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 200px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .accomplishment-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .accomplishment-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Gallery Button */
+        .gallery-btn {
+            display: block;
+            margin: 2rem auto 0;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(to right, #9b59b6, #8e44ad);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3);
+        }
+
+        .gallery-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(155, 89, 182, 0.4);
+            background: linear-gradient(to right, #8e44ad, #9b59b6);
+        }
+
+        /* Gallery Modal */
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding: 2rem;
+        }
+
+        .gallery-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .gallery-container {
+            width: 100%;
+            height: 100%;
+            max-width: 1200px;
+            position: relative;
+        }
+
+        .gallery-close-btn {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+            z-index: 3001;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            height: 150px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Image Lightbox Modal */
+        .image-lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 4000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .image-lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: scale(0.8);
+            transition: transform 0.5s ease;
+        }
+
+        .image-lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: none;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: white;
+            z-index: 4001;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close-btn:hover {
+            color: #3498db;
+            transform: scale(1.2);
+        }
+
+        .lightbox-caption {
+            color: white;
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        /* Services Section */
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .service-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-item h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-item i {
+            color: #2ecc71;
+        }
+
+        .connect-btn {
+            display: block;
+            margin: 3rem auto 0;
+            padding: 1rem 3rem;
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-form.active {
+            display: flex;
+        }
+
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .contact-form.active .form-container {
+            transform: scale(1);
+        }
+
+        /* Fixed close button in form */
+        .form-close-btn {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+            z-index: 3001;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .form-close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #3498db;
+            text-align: center;
+            position: relative;
+        }
+
+        .form-header h3 {
+            margin-bottom: 0;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .phone-input {
+            position: relative;
+        }
+
+        .phone-prefix {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-weight: 500;
+        }
+
+        #mobile {
+            padding-left: 60px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(to right, #2c3e50, #34495e);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(to right, #34495e, #2c3e50);
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 2rem;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .success-message.active {
+            display: flex;
+        }
+
+        .success-message i {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #3498db;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .footer-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #3498db;
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s ease;
+        }
+
+        .footer-links a:hover:after {
+            width: 100%;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .social-icons a {
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #3498db;
+            transform: translateY(-3px);
+        }
+
+        .whatsapp-icon {
+            color: #25D366 !important;
+            background: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .copyright {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+
+            .menu-btn {
+                display: block;
+                position: absolute;
+                right: 15px;
+            }
+
+            .language-toggle {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #2c3e50;
+                padding: 1rem;
+                justify-content: center;
+                display: none;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+                z-index: 1000;
+            }
+
+            .language-toggle.active {
+                display: flex;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #2c3e50;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+                z-index: 1000;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav a {
+                padding: 0.8rem 1rem;
+                display: block;
+                text-align: center;
+            }
+
+            nav a:after {
+                bottom: 5px;
+            }
+
+            .slide-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .slide-content p {
+                font-size: 1.2rem;
+            }
+
+            .slideshow-container {
+                height: 500px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            .accomplishments-grid, .services-list {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .gallery-item {
+                height: 120px;
+            }
+
+            .form-close-btn {
+                top: 10px;
+                right: 10px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: rgb(255, 255, 255); border-radius: 100%;">
+                <img src="mecha_logo.jpg" alt="Mechatronics Logo">
+            </div>
+            <span class="company-name" data-translate="company_name">EIFSARL</span>
+        </div>
+        
+        <div class="language-toggle" id="languageToggle">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="fr">FR</button>
+        </div>
+        
+        <nav>
+            <ul id="navMenu">
+                <li><a href="#slideshow" data-translate="nav_home">Home</a></li>
+                <li><a href="#our-products" data-translate="nav_products">Our Products</a></li>
+                <li><a href="#our-services" data-translate="nav_services">Our Services</a></li>
+                <li><a href="#our-accomplishments" data-translate="nav_accomplishments">Our Accomplishments</a></li>
+            </ul>
+        </nav>
+        
+        <button class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Slideshow Section -->
+    <section class="slideshow-container" id="slideshow">
+        <div class="slide active">
+            <img src="mecha1.jpg" alt="Industrial Automation">
+            <div class="slide-content">
+                <h1 data-translate="slide1_title">Advanced Mechatronics Solutions</h1>
+                <p data-translate="slide1_desc">Integrating mechanical, electrical, and computer engineering for innovative automation systems</p>
+                <a href="#our-products" class="cta-btn" data-translate="slide1_btn">Explore Products</a>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <img src="mecha2.jpg" alt="Robotics Engineering">
+            <div class="slide-content">
+                <h1 data-translate="slide2_title">Robotics & Automation Systems</h1>
+                <p data-translate="slide2_desc">Custom robotic solutions for manufacturing, logistics, and industrial applications</p>
+                <a href="#our-products" class="cta-btn" data-translate="slide2_btn">View Robotics Solutions</a>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <img src="mecha3.jpg" alt="Control Systems">
+            <div class="slide-content">
+                <h1 data-translate="slide3_title">Industrial Control Systems</h1>
+                <p data-translate="slide3_desc">PLC programming, SCADA systems, and industrial IoT solutions for smart factories</p>
+                <a href="#our-services" class="cta-btn" data-translate="slide3_btn">Our Services</a>
+            </div>
+        </div>
+        
+        <div class="slideshow-dots">
+            <div class="dot active" data-slide="0"></div>
+            <div class="dot" data-slide="1"></div>
+            <div class="dot" data-slide="2"></div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Products Section -->
+        <section id="our-products">
+            <h1 class="section-title" data-translate="products_title">Our Mechatronics Products</h1>
+            <div class="products-grid">
+                <!-- Product 1-10 -->
+                <div class="product-card">
+                    <img src="product1.jpg" class="product-img" alt="Industrial Robots">
+                    <div class="product-info">
+                        <h3 data-translate="product1_title">Industrial Robotic Arms</h3>
+                        <p data-translate="product1_desc">6-axis articulated robots for precision manufacturing, welding, and assembly operations.</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="product2.jpg" class="product-img" alt="PLC Systems">
+                    <div class="product-info">
+                        <h3 data-translate="product2_title">Programmable Logic Controllers</h3>
+                        <p data-translate="product2_desc">Advanced PLC systems for industrial automation with multiple I/O configurations.</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="product3.jpg" class="product-img" alt="Servo Motors">
+                    <div class="product-info">
+                        <h3 data-translate="product3_title">Servo Motor Systems</h3>
+                        <p data-translate="product3_desc">High-precision servo motors with digital controllers for accurate motion control.</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="product4.jpg" class="product-img" alt="Sensors">
+                    <div class="product-info">
+                        <h3 data-translate="product4_title">Industrial Sensors</h3>
+                        <p data-translate="product4_desc">Proximity, vision, temperature, and pressure sensors for automated systems.</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="product5.jpg" class="product-img" alt="HMI Panels">
+                    <div class="product-info">
+                        <h3 data-translate="product5_title">HMI Touch Panels</h3>
+                        <p data-translate="product5_desc">Human-Machine Interface panels for monitoring and controlling industrial processes.</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="product6.jpg" class="product-img" alt="Actuators">
+                    <div class="product-info">
+                        <h3 data-translate="product6_title">Pneumatic & Hydraulic Actuators</h3>
+                        <p data-translate="product6_desc">Linear and rotary actuators for mechanical movement in automated systems.</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="product7.jpg" class="product-img" alt="Conveyor Systems">
+                    <div class="product-info">
+                        <h3 data-translate="product7_title">Automated Conveyor Systems</h3>
+                        <p data-translate="product7_desc">Custom conveyor systems with sorting and packaging automation capabilities.</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="product8.jpg" class="product-img" alt="Vision Systems">
+                    <div class="product-info">
+                        <h3 data-translate="product8_title">Machine Vision Systems</h3>
+                        <p data-translate="product8_desc">Industrial cameras and software for quality inspection and object recognition.</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="product9.jpg" class="product-img" alt="Drives">
+                    <div class="product-info">
+                        <h3 data-translate="product9_title">Variable Frequency Drives</h3>
+                        <p data-translate="product9_desc">Motor controllers for precise speed and torque control in industrial applications.</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="product10.jpg" class="product-img" alt="IoT Devices">
+                    <div class="product-info">
+                        <h3 data-translate="product10_title">Industrial IoT Devices</h3>
+                        <p data-translate="product10_desc">Connected devices for real-time monitoring and predictive maintenance.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Button -->
+            <button class="order-btn" id="orderBtn" data-translate="order_btn">Request Quote</button>
+        </section>
+
+        <!-- Accomplishments Section -->
+        <section id="our-accomplishments">
+            <h2 data-translate="accomplishments_title">Our Projects & Accomplishments</h2>
+            <div class="accomplishments-grid">
+                <!-- 8 Accomplishments -->
+                <div class="accomplishment-item">
+                    <img src="project1.jpg" class="accomplishment-thumbnail" alt="Automated Assembly Line">
+                </div>
+                
+                <div class="accomplishment-item">
+                    <img src="project2.jpg" class="accomplishment-thumbnail" alt="PLC Control Room">
+                </div>
+                
+                <div class="accomplishment-item">
+                    <img src="project3.jpg" class="accomplishment-thumbnail" alt="Robotic Welding System">
+                </div>
+                
+                <div class="accomplishment-item">
+                    <img src="project4.jpg" class="accomplishment-thumbnail" alt="Industrial Automation">
+                </div>
+                
+                <div class="accomplishment-item">
+                    <img src="project5.jpg" class="accomplishment-thumbnail" alt="Material Handling System">
+                </div>
+                
+                <div class="accomplishment-item">
+                    <img src="project6.jpg" class="accomplishment-thumbnail" alt="SCADA System">
+                </div>
+                
+                <div class="accomplishment-item">
+                    <img src="project7.jpg" class="accomplishment-thumbnail" alt="Quality Inspection System">
+                </div>
+                
+                <div class="accomplishment-item">
+                    <img src="project8.jpg" class="accomplishment-thumbnail" alt="Packaging Automation">
+                </div>
+            </div>
+            
+            <!-- Gallery Button -->
+            <button class="gallery-btn" id="galleryBtn" data-translate="gallery_btn">View Project Gallery</button>
+        </section>
+
+        <!-- Services Section -->
+        <section id="our-services">
+            <h2 data-translate="services_title">Our Mechatronics Services</h2>
+            <div class="services-list">
+                <!-- 9 Services -->
+                <div class="service-item">
+                    <h3><i class="fas fa-robot"></i> <span data-translate="service1_title">Robotic System Integration</span></h3>
+                    <p data-translate="service1_desc">Design and integration of robotic systems for manufacturing, assembly, and material handling applications.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-microchip"></i> <span data-translate="service2_title">PLC Programming & Commissioning</span></h3>
+                    <p data-translate="service2_desc">Custom PLC programming, system configuration, and on-site commissioning for industrial automation.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-cogs"></i> <span data-translate="service3_title">Automation System Design</span></h3>
+                    <p data-translate="service3_desc">Complete automation system design including mechanical, electrical, and control system components.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-tachometer-alt"></i> <span data-translate="service4_title">Motion Control Systems</span></h3>
+                    <p data-translate="service4_desc">Design and implementation of precise motion control systems using servo motors and drives.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-eye"></i> <span data-translate="service5_title">Machine Vision Integration</span></h3>
+                    <p data-translate="service5_desc">Implementation of vision systems for quality control, inspection, and robotic guidance.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-tools"></i> <span data-translate="service6_title">Maintenance & Repair Services</span></h3>
+                    <p data-translate="service6_desc">Preventive maintenance, troubleshooting, and repair services for mechatronic systems.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-network-wired"></i> <span data-translate="service7_title">Industrial Networking</span></h3>
+                    <p data-translate="service7_desc">Setup of industrial networks including Ethernet/IP, Profibus, Profinet, and DeviceNet.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-chart-line"></i> <span data-translate="service8_title">SCADA System Development</span></h3>
+                    <p data-translate="service8_desc">Design and implementation of SCADA systems for monitoring and controlling industrial processes.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-graduation-cap"></i> <span data-translate="service9_title">Training & Consultation</span></h3>
+                    <p data-translate="service9_desc">Technical training programs and consultation services for mechatronics and automation technologies.</p>
+                </div>
+            </div>
+            
+            <button class="connect-btn" id="connectBtn" data-translate="connect_btn">Contact Our Engineers</button>
+        </section>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div class="order-form-modal" id="orderFormModal">
+        <div class="order-form-container">
+            <button class="order-form-close-btn" id="orderFormCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div id="orderFormContent">
+                <div class="form-header">
+                    <h3 data-translate="order_form_title">Request Product Information</h3>
+                </div>
+                
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="orderName" data-translate="form_name">Full Name *</label>
+                        <input type="text" id="orderName" name="orderName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="orderCompany" data-translate="order_form_company">Company Name *</label>
+                        <input type="text" id="orderCompany" name="orderCompany" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="orderAddress" data-translate="order_form_address">Address *</label>
+                        <textarea id="orderAddress" name="orderAddress" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group phone-input">
+                        <label for="orderMobile" data-translate="form_mobile">Mobile Number *</label>
+                        <div style="position: relative;">
+                            <span class="phone-prefix">+237</span>
+                            <input type="tel" id="orderMobile" name="orderMobile" pattern="[0-9]{9}" maxlength="9" required title="Please enter exactly 9 digits after +237">
+                        </div>
+                        <small style="color: #666; font-size: 0.85rem;" data-translate="form_mobile_hint">Enter 9 digits after +237 (Cameroon)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="orderEmail" data-translate="form_email">Email Address *</label>
+                        <input type="email" id="orderEmail" name="orderEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="orderProduct" data-translate="order_form_product">Product Interest *</label>
+                        <select id="orderProduct" name="orderProduct" required>
+                            <option value="" data-translate="order_form_select">Select a product</option>
+                            <option value="robotic-arms" data-translate="product_option1">Industrial Robotic Arms</option>
+                            <option value="plc-systems" data-translate="product_option2">Programmable Logic Controllers</option>
+                            <option value="servo-motors" data-translate="product_option3">Servo Motor Systems</option>
+                            <option value="industrial-sensors" data-translate="product_option4">Industrial Sensors</option>
+                            <option value="hmi-panels" data-translate="product_option5">HMI Touch Panels</option>
+                            <option value="actuators" data-translate="product_option6">Pneumatic & Hydraulic Actuators</option>
+                            <option value="conveyor-systems" data-translate="product_option7">Automated Conveyor Systems</option>
+                            <option value="vision-systems" data-translate="product_option8">Machine Vision Systems</option>
+                            <option value="variable-drives" data-translate="product_option9">Variable Frequency Drives</option>
+                            <option value="iot-devices" data-translate="product_option10">Industrial IoT Devices</option>
+                            <option value="others" data-translate="product_option11">Others</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="orderApplication" data-translate="order_form_application">Application *</label>
+                        <input type="text" id="orderApplication" name="orderApplication" required placeholder="e.g., Assembly line, Packaging, Welding">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="orderNotes" data-translate="order_form_notes">Project Requirements (Optional)</label>
+                        <textarea id="orderNotes" name="orderNotes" data-translate="order_form_notes_placeholder" placeholder="Please describe your project requirements, specifications, or special needs..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" data-translate="order_form_submit">Submit Request</button>
+                </form>
+            </div>
+            
+            <div class="order-success-message" id="orderSuccessMessage">
+                <i class="fas fa-check-circle"></i>
+                <h3 data-translate="order_success_title">Request Submitted Successfully!</h3>
+                <p data-translate="order_success_message1">Thank you for your interest in our mechatronics products.</p>
+                <p data-translate="order_success_message2">Our technical team will contact you within 24 hours with detailed information.</p>
+                <button class="order-btn" id="closeOrderSuccessBtn" style="margin-top: 2rem;" data-translate="success_close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div class="image-lightbox" id="imageLightbox">
+        <button class="lightbox-close-btn" id="lightboxCloseBtn">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="lightbox-content">
+            <img class="lightbox-img" id="lightboxImage" src="" alt="">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div class="gallery-modal" id="galleryModal">
+        <button class="gallery-close-btn" id="galleryCloseBtn">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="gallery-container">
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery images will be added dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form" id="contactForm">
+        <button class="form-close-btn" id="formCloseBtn">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="form-container">
+            <div id="formContent">
+                <div class="form-header">
+                    <h3 data-translate="form_title">Contact EIFSARL Engineering</h3>
+                </div>
+                
+                <form id="connectForm">
+                    <div class="form-group">
+                        <label for="name" data-translate="form_name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company" data-translate="form_company">Company Name</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service" data-translate="form_service">Service Interested In *</label>
+                        <select id="service" name="service" required>
+                            <option value="" data-translate="form_select">Select a service</option>
+                            <option value="robotic-integration" data-translate="service_option1">Robotic System Integration</option>
+                            <option value="plc-programming" data-translate="service_option2">PLC Programming & Commissioning</option>
+                            <option value="automation-design" data-translate="service_option3">Automation System Design</option>
+                            <option value="motion-control" data-translate="service_option4">Motion Control Systems</option>
+                            <option value="machine-vision" data-translate="service_option5">Machine Vision Integration</option>
+                            <option value="maintenance" data-translate="service_option6">Maintenance & Repair Services</option>
+                            <option value="industrial-networking" data-translate="service_option7">Industrial Networking</option>
+                            <option value="scada-development" data-translate="service_option8">SCADA System Development</option>
+                            <option value="training" data-translate="service_option9">Training & Consultation</option>
+                            <option value="others" data-translate="service_option10">Others</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group phone-input">
+                        <label for="mobile" data-translate="form_mobile">Mobile Number *</label>
+                        <div style="position: relative;">
+                            <span class="phone-prefix">+237</span>
+                            <input type="tel" id="mobile" name="mobile" pattern="[0-9]{9}" maxlength="9" required title="Please enter exactly 9 digits after +237">
+                        </div>
+                        <small style="color: #666; font-size: 0.85rem;" data-translate="form_mobile_hint">Enter 9 digits after +237 (Cameroon)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" data-translate="form_email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="comments" data-translate="form_comments">Project Description (Optional)</label>
+                        <textarea id="comments" name="comments" data-translate="form_comments_placeholder" placeholder="Please describe your automation project or requirements..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" data-translate="form_submit">Submit Inquiry</button>
+                </form>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <h3 data-translate="success_title">Thank You!</h3>
+                <p data-translate="success_message1">Your engineering inquiry has been submitted successfully.</p>
+                <p data-translate="success_message2">Our mechatronics team will contact you within 24 hours.</p>
+                <button class="connect-btn" id="closeSuccessBtn" style="margin-top: 2rem;" data-translate="success_close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-robot"></i> <span data-translate="company_name">EIFSARL</span>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#slideshow" data-translate="nav_home">Home</a>
+                <a href="#our-products" data-translate="nav_products">Products</a>
+                <a href="#our-services" data-translate="nav_services">Services</a>
+                <a href="#our-accomplishments" data-translate="nav_accomplishments">Projects</a>
+                <a href="#" data-translate="footer_privacy">Privacy Policy</a>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/+237676003918" target="_blank" class="whatsapp-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 <span data-translate="company_name">EIFSARL</span> <span data-translate="footer_rights">Mechatronics Engineering Solutions. All rights reserved.</span> | <span data-translate="footer_powered">Advanced Automation Technology</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Translation dictionary - Updated for Mechatronics
+        const translations = {
+            en: {
+                // New order-related translations
+                "order_btn": "Request Quote",
+                "order_form_title": "Request Product Information",
+                "order_form_company": "Company Name *",
+                "order_form_address": "Address *",
+                "order_form_product": "Product Interest *",
+                "order_form_select": "Select a product",
+                "product_option1": "Industrial Robotic Arms",
+                "product_option2": "Programmable Logic Controllers",
+                "product_option3": "Servo Motor Systems",
+                "product_option4": "Industrial Sensors",
+                "product_option5": "HMI Touch Panels",
+                "product_option6": "Pneumatic & Hydraulic Actuators",
+                "product_option7": "Automated Conveyor Systems",
+                "product_option8": "Machine Vision Systems",
+                "product_option9": "Variable Frequency Drives",
+                "product_option10": "Industrial IoT Devices",
+                "product_option11": "Others",
+                "order_form_application": "Application *",
+                "order_form_notes": "Project Requirements (Optional)",
+                "order_form_notes_placeholder": "Please describe your project requirements, specifications, or special needs...",
+                "order_form_submit": "Submit Request",
+                "order_success_title": "Request Submitted Successfully!",
+                "order_success_message1": "Thank you for your interest in our mechatronics products.",
+                "order_success_message2": "Our technical team will contact you within 24 hours with detailed information.",
+                
+                // Gallery translations
+                "gallery_btn": "View Project Gallery",
+                
+                // Navigation
+                "nav_home": "Home",
+                "nav_products": "Our Products",
+                "nav_services": "Our Services",
+                "nav_accomplishments": "Our Projects",
+                
+                // Company name
+                "company_name": "EIFSARL",
+                
+                // Slideshow
+                "slide1_title": "Advanced Mechatronics Solutions",
+                "slide1_desc": "Integrating mechanical, electrical, and computer engineering for innovative automation systems",
+                "slide1_btn": "Explore Products",
+                "slide2_title": "Robotics & Automation Systems",
+                "slide2_desc": "Custom robotic solutions for manufacturing, logistics, and industrial applications",
+                "slide2_btn": "View Robotics Solutions",
+                "slide3_title": "Industrial Control Systems",
+                "slide3_desc": "PLC programming, SCADA systems, and industrial IoT solutions for smart factories",
+                "slide3_btn": "Our Services",
+                
+                // Products Section
+                "products_title": "Our Mechatronics Products",
+                "product1_title": "Industrial Robotic Arms",
+                "product1_desc": "6-axis articulated robots for precision manufacturing, welding, and assembly operations.",
+                "product2_title": "Programmable Logic Controllers",
+                "product2_desc": "Advanced PLC systems for industrial automation with multiple I/O configurations.",
+                "product3_title": "Servo Motor Systems",
+                "product3_desc": "High-precision servo motors with digital controllers for accurate motion control.",
+                "product4_title": "Industrial Sensors",
+                "product4_desc": "Proximity, vision, temperature, and pressure sensors for automated systems.",
+                "product5_title": "HMI Touch Panels",
+                "product5_desc": "Human-Machine Interface panels for monitoring and controlling industrial processes.",
+                "product6_title": "Pneumatic & Hydraulic Actuators",
+                "product6_desc": "Linear and rotary actuators for mechanical movement in automated systems.",
+                "product7_title": "Automated Conveyor Systems",
+                "product7_desc": "Custom conveyor systems with sorting and packaging automation capabilities.",
+                "product8_title": "Machine Vision Systems",
+                "product8_desc": "Industrial cameras and software for quality inspection and object recognition.",
+                "product9_title": "Variable Frequency Drives",
+                "product9_desc": "Motor controllers for precise speed and torque control in industrial applications.",
+                "product10_title": "Industrial IoT Devices",
+                "product10_desc": "Connected devices for real-time monitoring and predictive maintenance.",
+                
+                // Accomplishments
+                "accomplishments_title": "Our Projects & Accomplishments",
+                
+                // Services Section
+                "services_title": "Our Mechatronics Services",
+                "service1_title": "Robotic System Integration",
+                "service1_desc": "Design and integration of robotic systems for manufacturing, assembly, and material handling applications.",
+                "service2_title": "PLC Programming & Commissioning",
+                "service2_desc": "Custom PLC programming, system configuration, and on-site commissioning for industrial automation.",
+                "service3_title": "Automation System Design",
+                "service3_desc": "Complete automation system design including mechanical, electrical, and control system components.",
+                "service4_title": "Motion Control Systems",
+                "service4_desc": "Design and implementation of precise motion control systems using servo motors and drives.",
+                "service5_title": "Machine Vision Integration",
+                "service5_desc": "Implementation of vision systems for quality control, inspection, and robotic guidance.",
+                "service6_title": "Maintenance & Repair Services",
+                "service6_desc": "Preventive maintenance, troubleshooting, and repair services for mechatronic systems.",
+                "service7_title": "Industrial Networking",
+                "service7_desc": "Setup of industrial networks including Ethernet/IP, Profibus, Profinet, and DeviceNet.",
+                "service8_title": "SCADA System Development",
+                "service8_desc": "Design and implementation of SCADA systems for monitoring and controlling industrial processes.",
+                "service9_title": "Training & Consultation",
+                "service9_desc": "Technical training programs and consultation services for mechatronics and automation technologies.",
+                "connect_btn": "Contact Our Engineers",
+                
+                // Form
+                "form_title": "Contact EIFSARL Engineering",
+                "form_name": "Full Name *",
+                "form_company": "Company Name",
+                "form_service": "Service Interested In *",
+                "form_select": "Select a service",
+                "service_option1": "Robotic System Integration",
+                "service_option2": "PLC Programming & Commissioning",
+                "service_option3": "Automation System Design",
+                "service_option4": "Motion Control Systems",
+                "service_option5": "Machine Vision Integration",
+                "service_option6": "Maintenance & Repair Services",
+                "service_option7": "Industrial Networking",
+                "service_option8": "SCADA System Development",
+                "service_option9": "Training & Consultation",
+                "service_option10": "Others",
+                "form_mobile": "Mobile Number *",
+                "form_mobile_hint": "Enter 9 digits after +237 (Cameroon)",
+                "form_email": "Email Address *",
+                "form_comments": "Project Description (Optional)",
+                "form_comments_placeholder": "Please describe your automation project or requirements...",
+                "form_submit": "Submit Inquiry",
+                
+                // Success message
+                "success_title": "Thank You!",
+                "success_message1": "Your engineering inquiry has been submitted successfully.",
+                "success_message2": "Our mechatronics team will contact you within 24 hours.",
+                "success_close": "Close",
+                
+                // Footer
+                "footer_about": "About Us",
+                "footer_contact": "Contact",
+                "footer_privacy": "Privacy Policy",
+                "footer_rights": "Mechatronics Engineering Solutions. All rights reserved.",
+                "footer_powered": "Advanced Automation Technology"
+            },
+            fr: {
+                // New order-related translations in French
+                "order_btn": "Demander un Devis",
+                "order_form_title": "Demande d'Information sur les Produits",
+                "order_form_company": "Nom de l'Entreprise *",
+                "order_form_address": "Adresse *",
+                "order_form_product": "Intérêt Produit *",
+                "order_form_select": "Sélectionnez un produit",
+                "product_option1": "Bras Robotiques Industriels",
+                "product_option2": "Automates Programmables Industriels",
+                "product_option3": "Systèmes de Moteurs Asservis",
+                "product_option4": "Capteurs Industriels",
+                "product_option5": "Panneaux Tactiles IHM",
+                "product_option6": "Actionneurs Pneumatiques & Hydrauliques",
+                "product_option7": "Systèmes de Convoyeurs Automatisés",
+                "product_option8": "Systèmes de Vision Industrielle",
+                "product_option9": "Variateurs de Fréquence",
+                "product_option10": "Dispositifs IoT Industriels",
+                "product_option11": "Autres",
+                "order_form_application": "Application *",
+                "order_form_notes": "Exigences du Projet (Optionnel)",
+                "order_form_notes_placeholder": "Veuillez décrire vos exigences de projet, spécifications ou besoins particuliers...",
+                "order_form_submit": "Soumettre la Demande",
+                "order_success_title": "Demande Soumise avec Succès!",
+                "order_success_message1": "Merci de votre intérêt pour nos produits de mécatronique.",
+                "order_success_message2": "Notre équipe technique vous contactera dans les 24 heures avec des informations détaillées.",
+                
+                // Gallery translations in French
+                "gallery_btn": "Voir la Galerie de Projets",
+                
+                // Navigation
+                "nav_home": "Accueil",
+                "nav_products": "Nos Produits",
+                "nav_services": "Nos Services",
+                "nav_accomplishments": "Nos Projets",
+                
+                // Company name
+                "company_name": "EIFSARL",
+                
+                // Slideshow
+                "slide1_title": "Solutions de Mécatronique Avancées",
+                "slide1_desc": "Intégration du génie mécanique, électrique et informatique pour des systèmes d'automatisation innovants",
+                "slide1_btn": "Explorer les Produits",
+                "slide2_title": "Systèmes de Robotique & Automatisation",
+                "slide2_desc": "Solutions robotiques personnalisées pour la fabrication, la logistique et les applications industrielles",
+                "slide2_btn": "Voir les Solutions Robotiques",
+                "slide3_title": "Systèmes de Contrôle Industriel",
+                "slide3_desc": "Programmation d'automates, systèmes SCADA et solutions IoT industriel pour les usines intelligentes",
+                "slide3_btn": "Nos Services",
+                
+                // Products Section
+                "products_title": "Nos Produits de Mécatronique",
+                "product1_title": "Bras Robotiques Industriels",
+                "product1_desc": "Robots articulés à 6 axes pour les opérations de fabrication de précision, soudage et assemblage.",
+                "product2_title": "Automates Programmables Industriels",
+                "product2_desc": "Systèmes API avancés pour l'automatisation industrielle avec configurations multiples d'E/S.",
+                "product3_title": "Systèmes de Moteurs Asservis",
+                "product3_desc": "Moteurs asservis de haute précision avec contrôleurs numériques pour un contrôle de mouvement précis.",
+                "product4_title": "Capteurs Industriels",
+                "product4_desc": "Capteurs de proximité, vision, température et pression pour systèmes automatisés.",
+                "product5_title": "Panneaux Tactiles IHM",
+                "product5_desc": "Panneaux d'Interface Homme-Machine pour la surveillance et le contrôle des processus industriels.",
+                "product6_title": "Actionneurs Pneumatiques & Hydrauliques",
+                "product6_desc": "Actionneurs linéaires et rotatifs pour le mouvement mécanique dans les systèmes automatisés.",
+                "product7_title": "Systèmes de Convoyeurs Automatisés",
+                "product7_desc": "Systèmes de convoyeurs personnalisés avec capacités de tri et d'emballage automatisés.",
+                "product8_title": "Systèmes de Vision Industrielle",
+                "product8_desc": "Caméras industrielles et logiciels pour l'inspection qualité et la reconnaissance d'objets.",
+                "product9_title": "Variateurs de Fréquence",
+                "product9_desc": "Contrôleurs de moteur pour un contrôle précis de la vitesse et du couple dans les applications industrielles.",
+                "product10_title": "Dispositifs IoT Industriels",
+                "product10_desc": "Appareils connectés pour la surveillance en temps réel et la maintenance prédictive.",
+                
+                // Accomplishments
+                "accomplishments_title": "Nos Projets & Réalisations",
+                
+                // Services Section
+                "services_title": "Nos Services de Mécatronique",
+                "service1_title": "Intégration de Systèmes Robotiques",
+                "service1_desc": "Conception et intégration de systèmes robotiques pour la fabrication, l'assemblage et la manutention.",
+                "service2_title": "Programmation & Mise en Service d'API",
+                "service2_desc": "Programmation personnalisée d'automates, configuration système et mise en service sur site pour l'automatisation industrielle.",
+                "service3_title": "Conception de Systèmes d'Automatisation",
+                "service3_desc": "Conception complète de systèmes d'automatisation incluant les composants mécaniques, électriques et de contrôle.",
+                "service4_title": "Systèmes de Commande de Mouvement",
+                "service4_desc": "Conception et mise en œuvre de systèmes de commande de mouvement précis utilisant des moteurs asservis et des entraînements.",
+                "service5_title": "Intégration de Vision Industrielle",
+                "service5_desc": "Mise en œuvre de systèmes de vision pour le contrôle qualité, l'inspection et le guidage robotique.",
+                "service6_title": "Services de Maintenance & Réparation",
+                "service6_desc": "Maintenance préventive, dépannage et services de réparation pour systèmes mécatroniques.",
+                "service7_title": "Réseaux Industriels",
+                "service7_desc": "Configuration de réseaux industriels incluant Ethernet/IP, Profibus, Profinet et DeviceNet.",
+                "service8_title": "Développement de Systèmes SCADA",
+                "service8_desc": "Conception et mise en œuvre de systèmes SCADA pour la surveillance et le contrôle des processus industriels.",
+                "service9_title": "Formation & Consultation",
+                "service9_desc": "Programmes de formation technique et services de consultation pour les technologies de mécatronique et d'automatisation.",
+                "connect_btn": "Contacter nos Ingénieurs",
+                
+                // Form
+                "form_title": "Contacter EIFSARL Ingénierie",
+                "form_name": "Nom Complet *",
+                "form_company": "Nom de l'Entreprise",
+                "form_service": "Service Intéressé *",
+                "form_select": "Sélectionnez un service",
+                "service_option1": "Intégration de Systèmes Robotiques",
+                "service_option2": "Programmation & Mise en Service d'API",
+                "service_option3": "Conception de Systèmes d'Automatisation",
+                "service_option4": "Systèmes de Commande de Mouvement",
+                "service_option5": "Intégration de Vision Industrielle",
+                "service_option6": "Services de Maintenance & Réparation",
+                "service_option7": "Réseaux Industriels",
+                "service_option8": "Développement de Systèmes SCADA",
+                "service_option9": "Formation & Consultation",
+                "service_option10": "Autres",
+                "form_mobile": "Numéro de Mobile *",
+                "form_mobile_hint": "Entrez 9 chiffres après le +237 (Cameroun)",
+                "form_email": "Adresse Email *",
+                "form_comments": "Description du Projet (Optionnel)",
+                "form_comments_placeholder": "Veuillez décrire votre projet d'automatisation ou vos besoins...",
+                "form_submit": "Soumettre la Demande",
+                
+                // Success message
+                "success_title": "Merci!",
+                "success_message1": "Votre demande d'ingénierie a été soumise avec succès.",
+                "success_message2": "Notre équipe de mécatronique vous contactera dans les 24 heures.",
+                "success_close": "Fermer",
+                
+                // Footer
+                "footer_about": "À Propos",
+                "footer_contact": "Contact",
+                "footer_privacy": "Politique de Confidentialité",
+                "footer_rights": "Solutions d'Ingénierie en Mécatronique. Tous droits réservés.",
+                "footer_powered": "Technologie d'Automatisation Avancée"
+            }
+        };
+
+        // Language management
+        let currentLang = 'en';
+        
+        // Function to set language
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Update active language button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        if (element.hasAttribute('placeholder')) {
+                            element.setAttribute('placeholder', translations[lang][key]);
+                        }
+                    } else if (element.tagName === 'OPTION') {
+                        element.textContent = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+            
+            // Save language preference
+            localStorage.setItem('preferredLanguage', lang);
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+        }
+        
+        // Initialize language from localStorage or default to English
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            setLanguage(savedLang);
+            
+            // Add click events to language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lang = btn.getAttribute('data-lang');
+                    setLanguage(lang);
+                });
+            });
+        });
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Slideshow functionality - Improved one-way sliding
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        let slideInterval;
+        
+        function showSlide(n) {
+            // Remove active class from current slide and add prev class
+            slides[currentSlide].classList.remove('active');
+            slides[currentSlide].classList.add('prev');
+            
+            // Update current slide index
+            currentSlide = (n + slides.length) % slides.length;
+            
+            // Remove prev class and add active class to new slide
+            slides[currentSlide].classList.remove('prev');
+            slides[currentSlide].classList.add('active');
+            
+            // Update dots
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentSlide].classList.add('active');
+        }
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+                resetSlideInterval();
+            });
+        });
+        
+        function resetSlideInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 5000);
+        }
+        
+        // Auto advance slides from left only
+        slideInterval = setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+        
+        // Order Form Functionality
+        const orderBtn = document.getElementById('orderBtn');
+        const orderFormModal = document.getElementById('orderFormModal');
+        const orderFormCloseBtn = document.getElementById('orderFormCloseBtn');
+        const orderForm = document.getElementById('orderForm');
+        const orderSuccessMessage = document.getElementById('orderSuccessMessage');
+        const orderFormContent = document.getElementById('orderFormContent');
+        const closeOrderSuccessBtn = document.getElementById('closeOrderSuccessBtn');
+        const orderMobileInput = document.getElementById('orderMobile');
+        
+        // Order form phone number validation
+        orderMobileInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 9) {
+                this.value = this.value.slice(0, 9);
+            }
+        });
+        
+        // Open order form
+        orderBtn.addEventListener('click', () => {
+            orderFormModal.classList.add('active');
+            orderSuccessMessage.classList.remove('active');
+            orderFormContent.style.display = 'block';
+        });
+        
+        // Close order form
+        orderFormCloseBtn.addEventListener('click', () => {
+            orderFormModal.classList.remove('active');
+            orderForm.reset();
+        });
+        
+        closeOrderSuccessBtn.addEventListener('click', () => {
+            orderFormModal.classList.remove('active');
+            orderForm.reset();
+        });
+        
+        // Close order form when clicking outside
+        orderFormModal.addEventListener('click', (e) => {
+            if (e.target === orderFormModal) {
+                orderFormModal.classList.remove('active');
+                orderForm.reset();
+            }
+        });
+        
+        // Order form submission
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Validate phone number
+            const phoneNumber = orderMobileInput.value;
+            if (phoneNumber.length !== 9) {
+                alert(currentLang === 'en' 
+                    ? 'Please enter exactly 9 digits for the phone number (after +237)'
+                    : 'Veuillez entrer exactement 9 chiffres pour le numéro de téléphone (après +237)');
+                return;
+            }
+            
+            // Hide the form and show success message
+            orderFormContent.style.display = 'none';
+            orderSuccessMessage.classList.add('active');
+            
+            // Log the order data (in a real app, you would send this to a server)
+            console.log('Product inquiry submitted:', {
+                name: document.getElementById('orderName').value,
+                company: document.getElementById('orderCompany').value,
+                address: document.getElementById('orderAddress').value,
+                mobile: '+237' + orderMobileInput.value,
+                email: document.getElementById('orderEmail').value,
+                product: document.getElementById('orderProduct').value,
+                application: document.getElementById('orderApplication').value,
+                notes: document.getElementById('orderNotes').value
+            });
+        });
+        
+        // Image Lightbox Functionality
+        const imageLightbox = document.getElementById('imageLightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+        
+        // Add click event to accomplishment items
+        const accomplishmentItems = document.querySelectorAll('.accomplishment-item');
+        
+        accomplishmentItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSrc = item.querySelector('img').src;
+                const imgAlt = item.querySelector('img').alt;
+                
+                lightboxImage.src = imgSrc;
+                lightboxCaption.textContent = imgAlt || 'Mechatronics Engineering Project';
+                imageLightbox.classList.add('active');
+            });
+        });
+        
+        // Close lightbox
+        lightboxCloseBtn.addEventListener('click', () => {
+            imageLightbox.classList.remove('active');
+        });
+        
+        // Close lightbox when clicking outside the image
+        imageLightbox.addEventListener('click', (e) => {
+            if (e.target === imageLightbox) {
+                imageLightbox.classList.remove('active');
+            }
+        });
+        
+        // Gallery Functionality
+        const galleryBtn = document.getElementById('galleryBtn');
+        const galleryModal = document.getElementById('galleryModal');
+        const galleryCloseBtn = document.getElementById('galleryCloseBtn');
+        const galleryGrid = document.getElementById('galleryGrid');
+        
+        // Sample gallery images for mechatronics
+        const galleryImages = [
+            { src: 'mecha1.jpg', alt: 'Industrial Automation System' },
+            { src: 'mecha2.jpg', alt: 'Robotics Engineering' },
+            { src: 'mecha3.jpg', alt: 'Control Systems Integration' },
+            { src: 'product1.jpg', alt: 'Industrial Robotic Arms' },
+            { src: 'product2.jpg', alt: 'PLC Control Systems' },
+            { src: 'product3.jpg', alt: 'Servo Motor Installation' },
+            { src: 'product4.jpg', alt: 'Industrial Sensor Network' },
+            { src: 'product5.jpg', alt: 'HMI Control Panel' },
+            { src: 'product6.jpg', alt: 'Pneumatic Actuator System' },
+            { src: 'product7.jpg', alt: 'Automated Conveyor' },
+            { src: 'product8.jpg', alt: 'Machine Vision Inspection' },
+            { src: 'product9.jpg', alt: 'Variable Frequency Drive' },
+            { src: 'product10.jpg', alt: 'IoT Industrial Device' },
+            { src: 'project1.jpg', alt: 'Automated Assembly Line Project' },
+            { src: 'project2.jpg', alt: 'PLC Control Room Installation' },
+            { src: 'project3.jpg', alt: 'Robotic Welding System' }
+        ];
+        
+        // Populate gallery grid
+        function populateGallery() {
+            galleryGrid.innerHTML = '';
+            galleryImages.forEach((image, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                    <img src="${image.src}" class="gallery-img" alt="${image.alt}" data-index="${index}">
+                `;
+                galleryGrid.appendChild(galleryItem);
+            });
+            
+            // Add click event to gallery items
+            document.querySelectorAll('.gallery-item img').forEach(img => {
+                img.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    const galleryImage = galleryImages[index];
+                    
+                    lightboxImage.src = galleryImage.src;
+                    lightboxCaption.textContent = galleryImage.alt;
+                    galleryModal.classList.remove('active');
+                    imageLightbox.classList.add('active');
+                });
+            });
+        }
+        
+        // Open gallery
+        galleryBtn.addEventListener('click', () => {
+            populateGallery();
+            galleryModal.classList.add('active');
+        });
+        
+        // Close gallery
+        galleryCloseBtn.addEventListener('click', () => {
+            galleryModal.classList.remove('active');
+        });
+        
+        // Close gallery when clicking outside
+        galleryModal.addEventListener('click', (e) => {
+            if (e.target === galleryModal) {
+                galleryModal.classList.remove('active');
+            }
+        });
+        
+        // Contact form functionality
+        const connectBtn = document.getElementById('connectBtn');
+        const contactForm = document.getElementById('contactForm');
+        const formCloseBtn = document.getElementById('formCloseBtn');
+        const connectForm = document.getElementById('connectForm');
+        const successMessage = document.getElementById('successMessage');
+        const formContent = document.getElementById('formContent');
+        const closeSuccessBtn = document.getElementById('closeSuccessBtn');
+        const mobileInput = document.getElementById('mobile');
+        
+        // Phone number validation for Cameroon (+237)
+        mobileInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 9) {
+                this.value = this.value.slice(0, 9);
+            }
+        });
+        
+        connectBtn.addEventListener('click', () => {
+            contactForm.classList.add('active');
+            successMessage.classList.remove('active');
+            formContent.style.display = 'block';
+        });
+        
+        formCloseBtn.addEventListener('click', () => {
+            contactForm.classList.remove('active');
+            connectForm.reset();
+        });
+        
+        closeSuccessBtn.addEventListener('click', () => {
+            contactForm.classList.remove('active');
+            connectForm.reset();
+        });
+        
+        // Close form when clicking outside
+        contactForm.addEventListener('click', (e) => {
+            if (e.target === contactForm) {
+                contactForm.classList.remove('active');
+                connectForm.reset();
+            }
+        });
+        
+        // Form submission
+        connectForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Validate phone number
+            const phoneNumber = mobileInput.value;
+            if (phoneNumber.length !== 9) {
+                alert(currentLang === 'en' 
+                    ? 'Please enter exactly 9 digits for the phone number (after +237)'
+                    : 'Veuillez entrer exactement 9 chiffres pour le numéro de téléphone (après +237)');
+                return;
+            }
+            
+            // Hide the form and show success message
+            formContent.style.display = 'none';
+            successMessage.classList.add('active');
+            
+            // In a real application, you would send the form data to a server here
+            console.log('Engineering inquiry submitted:', {
+                name: document.getElementById('name').value,
+                company: document.getElementById('company').value,
+                service: document.getElementById('service').value,
+                mobile: '+237' + document.getElementById('mobile').value,
+                email: document.getElementById('email').value,
+                comments: document.getElementById('comments').value
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
